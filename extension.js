@@ -12,6 +12,7 @@ import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 
 const BAT_PATH = '/sys/class/power_supply/BAT0';
 const ADP_PATH = '/sys/class/power_supply/ADP1';
+const DMI_PRODUCT_PATH = '/sys/class/dmi/id/product_name';
 const CHARGE_LIMIT_BIN = '/usr/local/bin/macbook-charge-limit';
 const CHARGE_LIMIT_CONF = '/etc/macbook-charge-limit.conf';
 
@@ -134,6 +135,23 @@ class MacBookBatteryIndicator extends PanelMenu.Button {
     }
 
     _buildMenu() {
+        const macModel = readSysfsText(DMI_PRODUCT_PATH);
+        if (macModel) {
+            const modelItem = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
+            const modelCard = new St.BoxLayout({
+                vertical: false,
+                x_expand: true,
+                style_class: 'mb-card',
+            });
+            const modelLabel = new St.Label({
+                text: macModel,
+                style_class: 'mb-muted',
+            });
+            modelCard.add_child(modelLabel);
+            modelItem.add_child(modelCard);
+            this.menu.addMenuItem(modelItem);
+        }
+
         // 1. Alimentation & Charge (card)
         const powerItem = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
         const powerCard = new St.BoxLayout({
