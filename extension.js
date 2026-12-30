@@ -12,7 +12,6 @@ import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 
 const BAT_PATH = '/sys/class/power_supply/BAT0';
 const ADP_PATH = '/sys/class/power_supply/ADP1';
-const DMI_PRODUCT_PATH = '/sys/class/dmi/id/product_name';
 const CHARGE_LIMIT_BIN = '/usr/local/bin/macbook-charge-limit';
 const CHARGE_LIMIT_CONF = '/etc/macbook-charge-limit.conf';
 
@@ -135,23 +134,6 @@ class MacBookBatteryIndicator extends PanelMenu.Button {
     }
 
     _buildMenu() {
-        const macModel = readSysfsText(DMI_PRODUCT_PATH);
-        if (macModel) {
-            const modelItem = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
-            const modelCard = new St.BoxLayout({
-                vertical: false,
-                x_expand: true,
-                style_class: 'mb-card',
-            });
-            const modelLabel = new St.Label({
-                text: macModel,
-                style_class: 'mb-muted',
-            });
-            modelCard.add_child(modelLabel);
-            modelItem.add_child(modelCard);
-            this.menu.addMenuItem(modelItem);
-        }
-
         // 1. Alimentation & Charge (card)
         const powerItem = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
         const powerCard = new St.BoxLayout({
@@ -234,6 +216,14 @@ class MacBookBatteryIndicator extends PanelMenu.Button {
             style_class: 'mb-muted',
         });
         powerCard.add_child(this._chargeDetailLabel);
+
+        this._limitNoteLabel = new St.Label({
+            text: '',
+            style_class: 'mb-muted',
+        });
+        this._limitNoteLabel.clutter_text.line_wrap = true;
+        this._limitNoteLabel.visible = false;
+        powerCard.add_child(this._limitNoteLabel);
 
         powerItem.add_child(powerCard);
         this.menu.addMenuItem(powerItem);
@@ -507,8 +497,7 @@ class MacBookBatteryIndicator extends PanelMenu.Button {
         this._setStatusIcon(this._panelIcon, isCharging, isOnAcOnly);
         this._setStatusIcon(this._menuPowerIcon, isCharging, isOnAcOnly);
 
-        const limitTag = this._smcBclm !== null ? ` · ${this._smcBclm}%` : '';
-        this._panelLabel.text = `${chargePctRounded}%${limitTag}`;
+        this._panelLabel.text = `${chargePctRounded}%`;
 
         // Power status card
         if (isCharging) {
@@ -528,6 +517,20 @@ class MacBookBatteryIndicator extends PanelMenu.Button {
         const tempStr = tempDeci !== null ? `${(tempDeci / 10).toFixed(1)} °C` : '?';
         this._chargeDetailLabel.text =
             `${chargePct.toFixed(1)} % · ${nowMah} / ${fullMah} mAh · ${voltsStr} · ${tempStr}`;
+
+        if (this._smcBclm !== null && chargePctRounded > this._smcBclm) {
+            if (isOnAcOnly) {
+                this._limitNoteLabel.text =
+                    `Dépassement apparent (> ${this._smcBclm} %) : la charge est bien coupée (${watts.toFixed(1)} W), mais la capacité max mesurée d'une batterie usée fluctue.`;
+            } else {
+                this._limitNoteLabel.text =
+                    `Niveau supérieur à la limite (${this._smcBclm} %) : seuil atteint avant le blocage ou calibration batterie.`;
+            }
+            this._limitNoteLabel.visible = true;
+        } else {
+            this._limitNoteLabel.visible = false;
+        }
+
         this._chargeBar.queue_repaint();
 
         // Battery health card
