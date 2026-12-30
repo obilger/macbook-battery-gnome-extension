@@ -285,6 +285,12 @@ class MacBookBatteryIndicator extends PanelMenu.Button {
         });
         healthCard.add_child(this._healthDetailLabel);
 
+        this._batteryModelLabel = new St.Label({
+            text: '',
+            style_class: 'mb-muted',
+        });
+        healthCard.add_child(this._batteryModelLabel);
+
         healthItem.add_child(healthCard);
         this.menu.addMenuItem(healthItem);
 
@@ -471,6 +477,8 @@ class MacBookBatteryIndicator extends PanelMenu.Button {
         const cycles = readSysfsInt(`${BAT_PATH}/cycle_count`);
         const tempDeci = readSysfsInt(`${BAT_PATH}/temp`);
         const sysCap = readSysfsInt(`${BAT_PATH}/capacity`);
+        const modelName = readSysfsText(`${BAT_PATH}/model_name`);
+        const manufacturer = readSysfsText(`${BAT_PATH}/manufacturer`);
 
         const chargePct = (chargeNow !== null && chargeFull > 0)
             ? (chargeNow / chargeFull) * 100
@@ -526,6 +534,15 @@ class MacBookBatteryIndicator extends PanelMenu.Button {
             this._healthPctLabel.text = '—';
             this._healthDetailLabel.text = 'Données de santé indisponibles';
         }
+
+        if (modelName || manufacturer) {
+            const parts = [modelName, manufacturer ? `(${manufacturer})` : null].filter(Boolean);
+            this._batteryModelLabel.text = `Modèle : ${parts.join(' ')}`;
+            this._batteryModelLabel.visible = true;
+        } else {
+            this._batteryModelLabel.visible = false;
+        }
+
         this._healthBar.queue_repaint();
     }
 
