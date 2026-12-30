@@ -1,0 +1,13 @@
+{
+  "uuid": "macbook-battery@olivier.local",
+  "name": "MacBook Battery & Charge Limit",
+  "description": "Gère la limite de charge SMC, affiche la santé de la batterie et l'état secteur/charge sur MacBook Intel.",
+  "url": "https://github.com/obilger/macbook-battery-gnome-extension",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48"
+  ],
+  "version": 1
+}

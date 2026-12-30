@@ -1,0 +1,102 @@
+.mb-panel-box {
+    spacing: 6px;
+}
+
+.mb-panel-label {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.mb-card {
+    padding: 8px 14px;
+    spacing: 6px;
+    min-width: 290px;
+}
+
+.mb-row {
+    spacing: 8px;
+}
+
+.mb-title {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1em;
+}
+
+.mb-value-strong {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1em;
+}
+
+.mb-watts-pill {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 99px;
+    padding: 2px 8px;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.mb-muted {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.88em;
+}
+
+.mb-error {
+    color: #ff7b63;
+    font-size: 0.88em;
+}
+
+.mb-bar-charge {
+    height: 12px;
+}
+
+.mb-bar-health {
+    height: 8px;
+}
+
+.mb-slider-box {
+    padding: 2px 14px 6px 14px;
+    spacing: 10px;
+}
+
+.mb-slider-value {
+    color: #ffffff;
+    font-weight: 700;
+    min-width: 38px;
+    text-align: right;
+}
+
+.mb-presets-box {
+    spacing: 6px;
+    padding: 2px 14px 10px 14px;
+}
+
+.mb-preset-btn {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.mb-preset-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.mb-preset-btn-active {
+    background-color: #ffffff;
+    color: #1e1e1e;
+}
+
+.mb-preset-btn-active:hover {
+    background-color: #e6e6e6;
+    color: #1e1e1e;
+}
+
+.mb-menu-icon {
+    color: #ffffff;
+    icon-size: 16px;
+}
