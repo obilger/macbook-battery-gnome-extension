@@ -2,6 +2,7 @@ import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
+import Pango from 'gi://Pango';
 import St from 'gi://St';
 
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
@@ -219,9 +220,11 @@ class MacBookBatteryIndicator extends PanelMenu.Button {
 
         this._limitNoteLabel = new St.Label({
             text: '',
-            style_class: 'mb-muted',
+            style_class: 'mb-muted mb-wrap-note',
         });
+        this._limitNoteLabel.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
         this._limitNoteLabel.clutter_text.line_wrap = true;
+        this._limitNoteLabel.clutter_text.line_wrap_mode = Pango.WrapMode.WORD_CHAR;
         this._limitNoteLabel.visible = false;
         powerCard.add_child(this._limitNoteLabel);
 

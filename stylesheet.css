@@ -10,7 +10,11 @@
 .mb-card {
     padding: 8px 14px;
     spacing: 6px;
-    min-width: 290px;
+    width: 330px;
+}
+
+.mb-wrap-note {
+    width: 302px;
 }
 
 .mb-row {
